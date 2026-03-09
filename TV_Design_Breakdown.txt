@@ -1,0 +1,77 @@
+College of Computing Education University of Mindanao
+In Partial Fulfillment of the Requirements in
+EMC 5/L (6451) – Computer Graphics Programming
+First Term, Second Semester S.Y. 2025 – 2026
+
+“Design Breakdown of 3D Digital TV Model”
+
+Presented by:
+[USER NAME - Kirsch M. Rebusora]
+
+Presented to:
+Sir Justin Othello Vargas
+
+INITIAL PLANNING AND CONCEPT
+
+In this project, I developed a detailed 3D digital model of a modern flat-screen television using JavaFX. The primary goal was to demonstrate technical accuracy in spatial composition and effective management of complex node hierarchies. Using only JavaFX primitive shapes (Box, Cylinder, Sphere) and programmatic transformations, I constructed a structurally sound model consisting of 30 distinct nodes. This model is designed for use in prototype visualizations, logic-driven graphics, or interactive applications where external assets are not available.
+
+BREAKDOWN OF SHAPES
+
+1. Display and Bezel System (5 Nodes)
+   The core of the TV consists of the screen and its surrounding frame.
+   - Screen: 1 javafx.scene.shape.Box (320x180x5).
+   - Bezel: 4 javafx.scene.shape.Box nodes (Top, Bottom, Left, Right). 
+   - Purpose: To establish the primary viewing area and structural boundary. The bezel uses a Dark Slate Gray material to contrast with the deep black of the screen.
+
+Figure 1.1 Front View of Display
+
+2. Support Structure (2 Nodes)
+   The TV is supported by a sleek, modern stand.
+   - Neck: 1 javafx.scene.shape.Cylinder.
+   - Base: 1 javafx.scene.shape.Box (150x5x100).
+   - Purpose: To provide a realistic center of gravity and aesthetic stability for the device.
+
+Figure 2.1 Stand and Base Detail
+
+3. Back Panel and Cooling Vents (12 Nodes)
+   The rear of the TV includes functional design elements.
+   - Housing: 2 Box nodes for the electronics casing.
+   - Vents: 10 small Box nodes arranged vertically.
+   - Purpose: To simulate heat dissipation vents commonly found on high-performance displays, adding depth and realism to the back profile.
+
+Figure 3.1 Rear Cooling Vents
+
+4. Interface and Controls (11 Nodes)
+   Small-scale details that define the user interaction points.
+   - Ports: 5 Box nodes (Yellow) representing HDMI and USB I/O.
+   - Buttons: 5 Sphere nodes (Silver) representing manual power and volume controls.
+   - Logo: 1 Sphere (Gold) centered on the bottom bezel.
+   - Purpose: These nodes bring the total count to 30 and ensure the model meets the complexity requirements while adding visual interest.
+
+Figure 4.1 I/O Ports and Manual Buttons
+
+CAMERA AND LIGHTING
+
+1. Camera Perspectives:
+   The application implements 5 distinct camera perspectives, switchable via the 'S' key:
+   - Required Angle: Y: -400, Z: -400, Rotated -45 degrees on X-Axis. This provides a dramatic top-down overview.
+   - Front View: For technical accuracy and flat inspection.
+   - Side View: Showcases the thin profile and the stand's depth.
+   - Back View: Highlighting the cooling vents and port placement.
+   - Bottom Perspective: An upward-looking view emphasizing the base and logo.
+
+2. Lighting Model:
+   - PointLight: Positioned at (-1000, -500, -1000) to create dynamic specularity on the screen and bezel.
+   - AmbientLight: A consistent low-level light (0.3 intensity) to ensure all 30 nodes remain visible regardless of the camera angle.
+
+CHALLENGES & SOLUTIONS
+
+- Challenge: Ensuring the 30-node requirement was met without making the model look cluttered.
+  Solution: Broke down functional areas (vents, ports, buttons) into individual primitives, which logically increased the node count while enhancing the model's detail.
+
+- Challenge: Aligning the bezel perfectly with the screen dimensions.
+  Solution: Used precise mathematical offsets in the setTranslateY and setTranslateX methods to ensure no gaps were visible between the frame elements.
+
+FINAL OUTPUT
+
+The development of this 3D TV model has deepened my understanding of JavaFX's 3D API. By managing 30 individual nodes, I learned how to organize scene graph hierarchies effectively. The project demonstrates that complex real-world objects can be convincingly modeled using simple geometric primitives when combined with thoughtful spatial positioning and material textures.
